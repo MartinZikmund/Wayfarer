@@ -10,6 +10,7 @@ namespace Wayfarer.Views;
 /// <summary>App shell: TitleBar with search on top, NavigationView with the content frame below.</summary>
 public sealed partial class MainPage : Page
 {
+    private string? _launchArguments;
     private readonly NavigationService _navigation = (NavigationService)App.GetService<INavigationService>();
     private IBackNavigable? _backNavigablePage;
     private bool _isSystemBackHooked;
@@ -26,6 +27,13 @@ public sealed partial class MainPage : Page
 
     public ShellViewModel ViewModel { get; } = App.GetService<ShellViewModel>();
 
+    // A page name ("Gallery") opens that page first.
+    protected override void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+        _launchArguments = (e.Parameter as string)?.Trim();
+    }
+
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
         if (App.IsDesktop && App.MainWindow is { } window)
@@ -39,7 +47,7 @@ public sealed partial class MainPage : Page
 
         if (_navigation.CurrentPage is null)
         {
-            _navigation.Navigate(AppPage.Home);
+            _navigation.Navigate(Enum.TryParse(_launchArguments, ignoreCase: true, out AppPage page) ? page : AppPage.Home);
         }
     }
 
