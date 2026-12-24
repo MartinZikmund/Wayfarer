@@ -1,6 +1,6 @@
 # Wayfarer
 
-**A travel journal built with [Uno Platform](https://platform.uno) 7.0.** It's one C#/XAML codebase on the WinUI API, running on Windows, macOS, Linux, the web, Android, iOS and Apple TV.
+**A travel journal built with [Uno Platform](https://platform.uno) 7.2.** It's one C#/XAML codebase on the WinUI API, running on Windows, macOS, Linux, the web, Android, iOS and Apple TV.
 
 Wayfarer keeps three trips (Lofoten, Kyoto and Patagonia) as a home dashboard of postcards, a photo gallery, a rich-text journal, magazine-style stories, an animated trip dashboard and a map of each route. It's small enough to read in an afternoon, and every screen leans on something new in Uno Platform 7.0.
 
@@ -27,7 +27,7 @@ It dresses up as a box of postcards (perforated stamps, postmarks, airmail edges
 | **TitleBar** with `ExtendsContentIntoTitleBar`/`SetTitleBar`, hosting search, back and the pane toggle | Every page | [`Views/MainPage.xaml`](Wayfarer/Views/MainPage.xaml), [`MainPage.xaml.cs`](Wayfarer/Views/MainPage.xaml.cs) |
 | **Smooth scrolling** with native flings and smooth wheel scrolling in `ScrollViewer` and `ScrollView` | Gallery, Stories, Moments | No code needed |
 | **Multi-window**: "Open in new window" gives each entry its own window, and on iPad each window is its own UIKit scene | Journal, ⋯ menu | [`Helpers/EntryWindow.cs`](Wayfarer/Helpers/EntryWindow.cs), [`Platforms/iOS/SceneDelegate.iOS.cs`](Wayfarer/Platforms/iOS/SceneDelegate.iOS.cs), [`Platforms/iOS/Info.plist`](Wayfarer/Platforms/iOS/Info.plist) |
-| **tvOS** head (`net10.0-tvos`) with `XYFocusKeyboardNavigation="Enabled"` for the Siri Remote | The whole shell | [`Views/MainPage.xaml`](Wayfarer/Views/MainPage.xaml), [`Platforms/tvOS`](Wayfarer/Platforms/tvOS) |
+| **tvOS** head (`net11.0-tvos`) with `XYFocusKeyboardNavigation="Enabled"` for the Siri Remote | The whole shell | [`Views/MainPage.xaml`](Wayfarer/Views/MainPage.xaml), [`Platforms/tvOS`](Wayfarer/Platforms/tvOS) |
 | **Accessibility**: TalkBack and VoiceOver through automation peers, with names on icon-only controls and labelled value pairs | Everywhere, e.g. Settings › Rendering | `AutomationProperties` throughout [`Views`](Wayfarer/Views) |
 | **Theme-aware WebAssembly splash** that follows the browser's light or dark theme | Web | `UnoSplashScreenBackgroundColor` / `UnoSplashScreenDarkBackgroundColor` in [`Wayfarer.csproj`](Wayfarer/Wayfarer.csproj) |
 | **WebGPU** rendering backend (opt-in) | Any page | See [Opt into WebGPU](#opt-into-webgpu) |
@@ -66,15 +66,15 @@ It also follows WinUI's Fluent guidance throughout: type-ramp styles, `{ThemeRes
 
 ## Run it
 
-You need the [.NET 10 SDK](https://dotnet.microsoft.com/download). The Uno.Sdk version is pinned in [`global.json`](global.json) and restores on its own. Run `uno-check` from [Uno Platform's setup guide](https://platform.uno/docs/articles/get-started.html) to install the workloads for mobile and web.
+You need the [.NET 11 SDK](https://dotnet.microsoft.com/download). The Uno.Sdk version is pinned in [`global.json`](global.json) and restores on its own. Run `uno-check` from [Uno Platform's setup guide](https://platform.uno/docs/articles/get-started.html) to install the workloads for mobile and web.
 
 | Target | Command | Notes |
 | --- | --- | --- |
-| **Desktop** (Windows, macOS, Linux) | `dotnet run --project Wayfarer -f net10.0-desktop` | Skia renderer, native window chrome |
-| **Web** (WebAssembly) | `dotnet run --project Wayfarer -f net10.0-browserwasm` | Opens at http://localhost:5000 |
-| **Android** | `dotnet build Wayfarer -f net10.0-android -t:Run` | With an emulator running or a device attached |
-| **iOS / iPadOS** | `dotnet build Wayfarer -f net10.0-ios -t:Run` | On a Mac with Xcode. Use an iPad to try multi-window |
-| **Apple TV** | `dotnet build Wayfarer -f net10.0-tvos -t:Run` | On a Mac with Xcode |
+| **Desktop** (Windows, macOS, Linux) | `dotnet run --project Wayfarer -f net11.0-desktop` | Skia renderer, native window chrome |
+| **Web** (WebAssembly) | `dotnet run --project Wayfarer -f net11.0-browserwasm` | Opens at http://localhost:5000 |
+| **Android** | `dotnet build Wayfarer -f net11.0-android -t:Run` | With an emulator running or a device attached |
+| **iOS / iPadOS** | `dotnet build Wayfarer -f net11.0-ios -t:Run` | On a Mac with Xcode. Use an iPad to try multi-window |
+| **Apple TV** | `dotnet build Wayfarer -f net11.0-tvos -t:Run` | On a Mac with Xcode |
 | **Windows** (WinAppSDK) | Open `Wayfarer.sln` in Visual Studio and run the *Wayfarer (WinAppSDK Packaged)* profile | Native WinUI 3, no Uno renderer |
 
 Visual Studio, Rider and VS Code (with the Uno Platform extension) also pick up the launch profiles in [`Properties/launchSettings.json`](Wayfarer/Properties/launchSettings.json).
@@ -83,12 +83,12 @@ Visual Studio, Rider and VS Code (with the Uno Platform extension) also pick up 
 
 Skia renders by default. To try the WebGPU backend:
 
-1. Add `WebGpu` to the features in [`Wayfarer.csproj`](Wayfarer/Wayfarer.csproj). Skia stays in the app, and the runtime picks a backend when the host starts:
+1. Add `WebGpu` to the features in [`Wayfarer.csproj`](Wayfarer/Wayfarer.csproj). List `Skia` too, because `WebGpu` alone drops SkiaSharp from the app:
 
    ```xml
    <UnoFeatures>
      Mvvm;
-     SkiaRenderer;
+     Skia;
      WebGpu;
    </UnoFeatures>
    ```
