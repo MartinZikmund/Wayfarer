@@ -50,11 +50,15 @@
   <PropertyGroup Condition="$(TargetFramework.Contains('windows'))">
     <!-- Hot Design needs an Uno.WinUI target (_UnoAddLibraryAssets) that WinAppSDK builds don't import. -->
     <UnoDisableHotDesign>true</UnoDisableHotDesign>
+    <!-- CsWinRT needs unsafe code to prepare the collections bound in XAML for trimming. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup Condition="$(TargetFramework.Contains('windows'))">
     <!-- Lottie is built into Uno.WinUI; WinAppSDK still needs the toolkit's LottieVisualSource. -->
     <PackageReference Include="CommunityToolkit.WinUI.Lottie" />
+    <!-- Lottie brings an old Win2D whose native DLL is left out of a win-x64 publish. -->
+    <PackageReference Include="Microsoft.Graphics.Win2D" />
   </ItemGroup>
 
 </Project>
