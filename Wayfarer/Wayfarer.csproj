@@ -1,6 +1,6 @@
 <Project Sdk="Uno.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net10.0-android;net10.0-ios;net10.0-tvos;net10.0-windows10.0.26100;net10.0-browserwasm;net10.0-desktop</TargetFrameworks>
+    <TargetFrameworks>net11.0-android;net11.0-ios;net11.0-tvos;net11.0-windows10.0.26100;net11.0-browserwasm;net11.0-desktop</TargetFrameworks>
 
     <OutputType>Exe</OutputType>
     <UnoSingleProject>true</UnoSingleProject>
@@ -34,12 +34,11 @@
       https://aka.platform.uno/singleproject-features
     -->
     <!--
-      Skia renders by default. To also ship the opt-in WebGPU backend, add "WebGpu;" below;
-      Skia stays the default and the platform head opts into WebGPU on its host builder.
+      Skia renders by default. To also ship the opt-in WebGPU backend, add "Skia;WebGpu;" below
+      ("WebGpu" alone drops Skia) and opt into WebGPU on the platform head's host builder.
     -->
     <UnoFeatures>
       Mvvm;
-      SkiaRenderer;
     </UnoFeatures>
 
     <!-- App icon and theme-aware splash (WASM follows the browser theme) -->
